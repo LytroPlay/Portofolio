@@ -13,25 +13,44 @@ const geistMono = Geist_Mono({
 });
 
 const title = "Mufli Agnal — AI & Machine Learning Portfolio";
-const description = "Informatics graduate building practical AI, machine learning, and software products.";
-const publicSiteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const description = "Informatics graduate building practical AI, machine learning, LLM, and software products that turn real-world problems into useful user experiences.";
+const publicSiteUrl = "https://lytroplay.github.io/Portofolio";
+const socialImageUrl = `${publicSiteUrl}/og.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl),
   title,
   description,
+  alternates: {
+    canonical: publicSiteUrl,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title,
     description,
     type: "website",
-    url: "/",
-    images: [{ url: "/og.png", width: 1732, height: 908, alt: "Mufli Agnal AI and Machine Learning Portfolio" }],
+    url: publicSiteUrl,
+    siteName: "Mufli Agnal Portfolio",
+    locale: "en_US",
+    images: [{
+      url: socialImageUrl,
+      width: 1200,
+      height: 627,
+      type: "image/png",
+      alt: "Mufli Agnal — AI and Machine Learning Portfolio",
+    }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["/og.png"],
+    images: [{
+      url: socialImageUrl,
+      alt: "Mufli Agnal — AI and Machine Learning Portfolio",
+    }],
   },
 };
 

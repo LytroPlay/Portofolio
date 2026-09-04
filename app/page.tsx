@@ -13,9 +13,27 @@ const skills = [
     label: "Software Engineering",
     items: ["JavaScript", "Node.js", "WebSocket", "Java", "PHP", "MySQL", "PostgreSQL"],
   },
+  {
+    label: "LLM & AI Fluency",
+    items: ["ChatGPT", "Claude", "Kimi", "GLM"],
+  },
 ];
 
 const certificates = [
+  {
+    title: "AI Fluency for Builders",
+    issuer: "Claude Academy · Anthropic · Sep 2026",
+    image: "/claude-ai-fluency-builders-2026.png",
+    file: "/claude-ai-fluency-builders-2026.png",
+    tag: "Verified LLM course",
+  },
+  {
+    title: "Claude 101",
+    issuer: "Claude Academy · Anthropic · Sep 2026",
+    image: "/claude-101-course-2026.png",
+    file: "/claude-101-course-2026.png",
+    tag: "Verified LLM course",
+  },
   {
     title: "2nd Champion — Codefest 01",
     issuer: "Gunadarma I/O · 2023",
@@ -72,8 +90,8 @@ export default function Home() {
             <span>that ships.</span>
           </h1>
           <p className="hero-lede">
-            I&apos;m Mufli Agnal — a machine learning enthusiast turning models into useful,
-            human-centered products.
+            I&apos;m Mufli Agnal — an AI builder combining machine learning with hands-on
+            LLM fluency to create useful, human-centered products.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#work">Explore my work <span>↘</span></a>
@@ -164,18 +182,17 @@ export default function Home() {
           </div>
 
           <div className="project-grid">
-            <article className="project-card tycoon-card" data-reveal data-tilt>
+            <article className="project-card ecommerce-card" data-reveal data-tilt>
               <div className="project-number">01</div>
-              <div className="tycoon-visual" aria-hidden="true">
-                {Array.from({ length: 25 }).map((_, index) => <i key={index} />)}
-                <span>2–4P</span>
+              <div className="ecommerce-visual">
+                <img src="/ecommerce-homepage.png" alt="MufliShop computer components e-commerce homepage" />
               </div>
               <div className="project-copy">
-                <span className="project-type">3D multiplayer game</span>
-                <h3>Nusantara Tycoon</h3>
-                <p>An economic board game with WebSocket multiplayer, synchronized state, reconnect support, and a living 3D archipelago.</p>
-                <div className="tag-row"><span>JavaScript</span><span>Node.js</span><span>WebSocket</span><span>Three.js</span></div>
-                <a href="https://github.com/LytroPlay/Nusantara-Tycoon" target="_blank" rel="noreferrer">Explore repository ↗</a>
+                <span className="project-type">Full-stack web application</span>
+                <h3>Computer Components E-Commerce</h3>
+                <p>A PHP and MySQL storefront with technical product filters, cart, wishlist, payment simulation, and complete customer and admin workflows.</p>
+                <div className="tag-row"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>UI/UX</span></div>
+                <a href="https://github.com/LytroPlay/Website-Ecommerce-Komputer-Dengan-Filtering-Teknis" target="_blank" rel="noreferrer">Explore repository ↗</a>
               </div>
             </article>
 
@@ -220,7 +237,10 @@ export default function Home() {
             My path started with web, Java, databases, and competitive programming. It grew into machine learning through my thesis: training, evaluating, and deploying an image classifier instead of stopping at a notebook.
           </p>
           <p>
-            I actively explore open-source AI and modern AI tools as learning partners. I&apos;m looking for a team where I can learn fast, contribute carefully, and grow into an AI or machine learning engineer.
+            I work across ChatGPT, Claude, Kimi, and GLM for research, prompt design,
+            prototyping, debugging, and technical documentation — while verifying outputs
+            and staying aware of model limitations. I&apos;m looking for a team where I can
+            learn fast, contribute carefully, and grow into an AI or machine learning engineer.
           </p>
         </div>
 
@@ -260,7 +280,7 @@ export default function Home() {
       <section className="section-shell credentials-section">
         <div className="section-heading split-heading" data-reveal>
           <div><p>05 / Credentials</p><h2>Proof of <em>progress.</em></h2></div>
-          <p className="section-intro">A growing collection of competitions and technical learning. More certificates will be added over time.</p>
+          <p className="section-intro">Verified learning in LLM fluency, software engineering, and competitive programming — backed by hands-on project work.</p>
         </div>
         <div className="certificate-grid">
           {certificates.map((certificate) => (
@@ -276,7 +296,7 @@ export default function Home() {
       </section>
 
       <section className="personal-section">
-        <div className="personal-image"><img src="/mufli-shibuya-v2.webp" alt="Mufli at Shibuya Crossing in Tokyo" data-parallax="0.025" loading="lazy" decoding="async" /></div>
+        <div className="personal-image"><img src="/mufli-street-car-v2.jpeg" alt="Mufli on a city street in Japan with a car in the background" data-parallax="0.025" loading="lazy" decoding="async" /></div>
         <div className="personal-copy" data-reveal>
           <p>06 / Beyond the screen</p>
           <h2>Technology is how I build.<br /><em>Curiosity is why.</em></h2>
