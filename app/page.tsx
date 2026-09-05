@@ -1,4 +1,5 @@
 import MotionController from "./MotionController";
+import Opening from "./Opening";
 
 const skills = [
   {
@@ -61,6 +62,7 @@ export default function Home() {
   return (
     <main>
       <MotionController />
+      <a className="skip-link" href="#work">Skip to selected work</a>
       <div className="scroll-progress" aria-hidden="true" />
       <nav className="nav-shell" aria-label="Primary navigation">
         <a className="wordmark" href="#top" aria-label="Mufli Agnal home">
@@ -74,7 +76,8 @@ export default function Home() {
         </div>
       </nav>
 
-      <section className="hero" id="top">
+      <Opening>
+      <section className="hero" aria-labelledby="hero-title">
         <div className="hero-atmosphere" aria-hidden="true">
           <i className="snow-orb snow-orb-one" />
           <i className="snow-orb snow-orb-two" />
@@ -84,11 +87,11 @@ export default function Home() {
         <div className="hero-copy" data-reveal>
           <div className="eyebrow"><i /> Open to AI / ML internships</div>
           <p className="kicker">Informatics graduate · South Jakarta</p>
-          <h1>
+          <h2 className="hero-title" id="hero-title" tabIndex={-1}>
             <span>I build</span>
             <span><em>practical AI</em></span>
             <span>that ships.</span>
-          </h1>
+          </h2>
           <p className="hero-lede">
             I&apos;m Mufli Agnal — an AI builder combining machine learning with hands-on
             LLM fluency to create useful, human-centered products.
@@ -123,6 +126,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </Opening>
 
       <section className="proof-bar" aria-label="Career highlights">
         <div data-reveal><strong data-count="3.63" data-decimals="2">3.63</strong><span>GPA / 4.00</span></div>

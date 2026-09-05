@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./opening.css";
+import { site } from "./site.mjs";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,10 +14,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const title = "Mufli Agnal — AI & Machine Learning Portfolio";
-const description = "Informatics graduate building practical AI, machine learning, LLM, and software products that turn real-world problems into useful user experiences.";
-const publicSiteUrl = "https://lytroplay.github.io/Portofolio";
-const socialImageUrl = `${publicSiteUrl}/og.png`;
+const { title, description, url: publicSiteUrl, image: socialImageUrl } = site;
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteUrl),

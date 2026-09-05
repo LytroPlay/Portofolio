@@ -6,10 +6,15 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "build:pages": "node scripts/build-github-pages.mjs",
+    "preview:pages": "node scripts/preview-github-pages.mjs",
+    "typecheck:pages": "tsc --project tsconfig.pages.json",
+    "test:pages": "npm run build:pages && node --test tests/github-pages.test.mjs",
+    "deploy:pages": "npm run typecheck:pages && npm run test:pages && node scripts/publish-github-pages.mjs",
     "dev": "vinext dev",
-    "build": "vinext build",
-    "start": "vinext start",
-    "test": "npm run build && node --test tests/rendered-html.test.mjs",
+    "build": "npm run build:pages",
+    "start": "npm run preview:pages",
+    "test": "npm run test:pages",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern github-pages-dist",
     "db:generate": "drizzle-kit generate",
     "dev:vinext": "vinext dev --port 3001",
@@ -24,6 +29,7 @@
     "react-dom": "19.2.6"
   },
   "devDependencies": {
+    "esbuild": "0.28.0",
     "@cloudflare/vite-plugin": "1.37.1",
     "@eslint/js": "9.39.4",
     "@next/eslint-plugin-next": "16.2.6",
