@@ -1,6 +1,0 @@
-{
-  "extends": "./tsconfig.json",
-  "compilerOptions": { "incremental": false, "types": ["vinext/types", "node"] },
-  "include": ["app/page.tsx", "app/Opening.tsx", "app/MotionController.tsx", "app/motion.ts", "app/layout.tsx", "app/site.mjs"],
-  "exclude": ["node_modules", "worker", "db", "examples", "dist", "github-pages-dist"]
-}

@@ -1,71 +1,64 @@
 # Mufli Agnal — AI & Machine Learning Portfolio
 
-[![Live portfolio](https://img.shields.io/badge/Live%20Portfolio-Open%20Website-172036?style=for-the-badge)](https://lytroplay.github.io/Portofolio/)
+[![Live portfolio](https://img.shields.io/badge/Live%20Portfolio-Open%20Website-FF4D1C?style=for-the-badge)](https://lytroplay.github.io/Portofolio/)
 
 ![Portfolio preview](https://lytroplay.github.io/Portofolio/og.png)
 
-A modern portfolio presenting my work across machine learning, computer vision, LLM fluency, full-stack development, and real-time software systems.
+An editorial, high-contrast portfolio presenting my work across computer vision, machine learning, LLM fluency, full-stack web engineering, and real-time client–server systems — crafted with the **Volcanic Signal** visual identity (`#0D0E10` Carbon · `#F2F0EA` Editorial Bone · `#FF4D1C` Electric Vermilion).
 
 ## Highlights
 
-- Responsive, recruiter-friendly single-page experience.
-- Letter-by-letter name introduction and a reversible scroll transition into the portrait hero.
-- Direct project navigation, keyboard access, and a static fallback when JavaScript or motion is disabled.
-- Animated project case studies with accessible reduced-motion behavior.
-- Detailed BatikAI thesis metrics, development process, and deployment links.
-- Selected software-engineering projects, professional experience, and certifications.
-- Pre-rendered Open Graph and Twitter metadata for reliable social previews.
-- Static GitHub Pages deployment with public assets and crawler-friendly HTML.
+- **Iron Man / JARVIS M/A HUD Scroll Intro:** Scroll-driven arc reactor boot sequence (`00% → 100%`) culminating in Mufli's calligraphic handwritten SVG signature reveal and iris zoom into the hero.
+- **Human × AI Vision Hero:** Shirakawa-go portrait with 3D tilt, cursor-reactive pose-detection computer vision scanner lens (with mobile toggle), and Neural–Batik topographic contour canvas.
+- **Per-Section Kinetic Choreography:** Velocity-reactive marquee, BatikAI neural scan laser + live confidence meters, 3D mechanical split-flap flight board, scroll-scrubbed Manifesto word illuminator, vertical timeline spine, 3D holographic foil credential cards, and Leica shutter viewfinder gallery.
+- **Fullscreen Interactive Menu:** Numbered navigation overlay with a dynamic 2×2 media preview grid and live Jakarta clock.
+- **Bilingual EN / ID Switch:** Instant English & Indonesian language switching persisted locally.
+- **Flagship BatikAI Case Study:** Interactive 4-screen product showcase (Overview, Scanner UI, Megamendung 100% Prediction, 20-Motif Dataset) alongside evaluation KPIs and deployment links.
+- **Selected Systems:** MufliShop hardware e-commerce, a live animated Split-Flap Flight Information Board, and Desktop Attendance & Payroll tool.
+- **The Archive (Credentials Vault):** Collector-style credentials grid with cursor spotlight and a Lightbox Inspector Modal for certificates and PDFs.
+- **Off The Grid:** Asymmetric parallax travel photo journal (Kyoto, Shibuya, Urban Japan).
+- **Pre-Rendered Static GitHub Pages Build:** Full SSR HTML + React 19 hydration, Lenis inertial scrolling, local bundled fonts, and Open Graph metadata.
 
-## Technology
+## Tech Stack
 
-- React 19
-- Vinext / Vite
-- TypeScript
-- Modern CSS
-- GitHub Pages
-- Cloudflare Workers configuration for the original application build
+- **React 19** + **TypeScript** + **Vite**
+- **Lenis** inertial smooth scrolling (with `prefers-reduced-motion` support)
+- **Self-hosted Typography:** `Barlow Condensed`, `Instrument Serif`, `Geist`, `Geist Mono`
+- **GitHub Pages** static pre-rendered deployment (`gh-pages` branch)
 
-## Run locally
+## Local Development
 
 Requirements: Node.js 22.13 or newer.
 
 ```bash
 npm install
+npm run dev
+```
+
+Or build and preview the exact GitHub Pages static output at `http://127.0.0.1:4173/Portofolio/`:
+
+```bash
 npm run build:pages
 npm run preview:pages
 ```
 
-Then open `http://127.0.0.1:4173/Portofolio/`. This preview uses the exact static files and repository path served by GitHub Pages.
-
-The build renders `app/page.tsx` directly to HTML, compiles the styles, and bundles `app/motion.ts` into a small standalone script. Fonts and images are served locally. It needs no running server, cloud account, or request to an older deployment.
-
-The original React/Vinext development preview is still available with `npm run dev`.
-
-## Quality checks
+## Quality Checks & Deployment
 
 ```bash
 npm run typecheck:pages
+npm run lint
 npm run test:pages
 ```
 
-The static checks verify social metadata, the preview image dimensions, local asset paths, navigation targets, and crawler access. `scripts/check-pages.mjs` provides optional browser checks using Playwright and Microsoft Edge; set `PLAYWRIGHT_PACKAGE` to a local Playwright installation if it is not installed in this project.
+Publish to `https://lytroplay.github.io/Portofolio/` (`gh-pages` branch):
 
-## GitHub Pages
-
-Publish the **contents** of `github-pages-dist/` to the `gh-pages` branch. The live site is configured to serve that branch from its root. Keep `.nojekyll` in the published output.
-
-With Git authenticated for this repository, `npm run deploy:pages` runs the checks, builds the site, and publishes it to the existing `gh-pages` branch. It uses a separate staging index and a normal fast-forward push, leaving the source checkout intact.
-
-- Public URL: `https://lytroplay.github.io/Portofolio/`
-- URL prefix: `/Portofolio/`
-- Shared social metadata: `app/site.mjs`
-- Shared animation controller: `app/motion.ts`
-- No React hydration or Cloudflare runtime is required for the published site.
+```bash
+npm run deploy:pages
+```
 
 ## Contact
 
 - [Portfolio](https://lytroplay.github.io/Portofolio/)
 - [LinkedIn](https://www.linkedin.com/in/mufliagnalnoorshodiq/)
+- [GitHub](https://github.com/LytroPlay)
 - [Email](mailto:kimimufli@gmail.com)
-

@@ -1,0 +1,968 @@
+/* ==========================================================================
+   KINETIC CHOREOGRAPHY — IRON MAN M/A HUD INTRO & UNIQUE PER-SECTION MOTION
+   ========================================================================== */
+
+/* Smooth Navbar Hide/Reveal around Intro */
+.nav-wrap {
+  transition:
+    opacity 0.45s var(--ease-out-expo),
+    transform 0.45s var(--ease-out-expo);
+}
+
+.nav-wrap.is-tucked,
+.nav-wrap.is-tucked .nav-bar {
+  opacity: 0;
+  transform: translateY(-22px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* ==========================================================================
+   REFINED CALLIGRAPHIC SIGNATURE (pathLength="1" exact draw + scrub)
+   ========================================================================== */
+
+.signature-svg {
+  width: 176px;
+  height: auto;
+  overflow: visible;
+  color: var(--ink);
+}
+
+.signature-svg.is-glow {
+  color: var(--paper);
+}
+
+.signature-svg .signature-path,
+.signature-svg .signature-trail,
+.signature-svg .signature-underline {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.signature-svg:not(.is-scrubbed) .signature-path {
+  transition: stroke-dashoffset 1.35s var(--ease-out-expo);
+}
+.signature-svg:not(.is-scrubbed) .signature-trail {
+  transition: stroke-dashoffset 1.45s var(--ease-out-expo) 0.06s;
+}
+.signature-svg:not(.is-scrubbed) .signature-underline {
+  transition: stroke-dashoffset 0.7s var(--ease-out-expo) 0.65s;
+}
+.signature-svg:not(.is-scrubbed) .signature-dot {
+  transition: opacity 0.35s ease 0.95s;
+}
+
+html[data-motion="ready"] [data-reveal]:not([data-revealed="true"]) .signature-svg:not(.is-scrubbed) .signature-path,
+html[data-motion="ready"] [data-reveal]:not([data-revealed="true"]) .signature-svg:not(.is-scrubbed) .signature-trail,
+html[data-motion="ready"] [data-reveal]:not([data-revealed="true"]) .signature-svg:not(.is-scrubbed) .signature-underline {
+  stroke-dashoffset: 1;
+}
+
+html[data-motion="ready"] [data-reveal]:not([data-revealed="true"]) .signature-svg:not(.is-scrubbed) .signature-dot {
+  opacity: 0;
+}
+
+/* Scroll-Scrubbed Signature inside Iron Man HUD Intro */
+.signature-svg.is-scrubbed .signature-path,
+.signature-svg.is-scrubbed .signature-trail {
+  stroke-dashoffset: calc(1 - var(--sig-p, 1));
+  transition: none;
+}
+
+.signature-svg.is-scrubbed .signature-underline {
+  stroke-dashoffset: calc(1 - clamp(0, (var(--sig-p, 1) - 0.7) / 0.3, 1));
+  transition: none;
+}
+
+.signature-svg.is-scrubbed .signature-dot {
+  opacity: clamp(0, (var(--sig-p, 1) - 0.85) / 0.15, 1);
+}
+
+/* ==========================================================================
+   00 · IRON MAN / JARVIS M/A HUD SCROLL INTRODUCTION
+   ========================================================================== */
+
+.ironman-intro {
+  --intro-p: 1;
+  --hud-boot: 1;
+  --sig-p: 1;
+  --portal-p: 0;
+  position: relative;
+  background: var(--carbon);
+  color: var(--paper);
+  z-index: 10;
+}
+
+/* Default non-pinned fallback (SSR / No-JS / prefers-reduced-motion) */
+.ironman-stage {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 3vw, 34px) clamp(18px, 4vw, 48px);
+  overflow: hidden;
+  background: var(--carbon);
+}
+
+/* Pinned cinematic scroll chamber when JS + motion are active */
+html[data-intro="pinned"] .ironman-intro {
+  height: 245vh;
+}
+
+html[data-intro="pinned"] .ironman-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 600px;
+}
+
+.ironman-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(242, 240, 234, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 240, 234, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at 50% 50%, black 26%, transparent 78%);
+  pointer-events: none;
+}
+
+.ironman-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(680px, 92vw);
+  height: min(680px, 92vw);
+  transform: translate(-50%, -50%) scale(calc(0.76 + var(--hud-boot) * 0.36));
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 77, 28, 0.28) 0%,
+    rgba(255, 77, 28, 0.08) 38%,
+    transparent 70%
+  );
+  pointer-events: none;
+  opacity: calc(0.45 + var(--hud-boot) * 0.55 - var(--portal-p) * 0.8);
+}
+
+.ironman-hud-top,
+.ironman-hud-bottom {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+.ironman-sys-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.ironman-sys-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 77, 28, 0.42);
+  background: rgba(255, 77, 28, 0.1);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.ironman-phase-text {
+  color: var(--signal-bright);
+  font-weight: 600;
+}
+
+.ironman-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ironman-skip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-dark-strong);
+  background: rgba(242, 240, 234, 0.05);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.ironman-skip-btn:hover {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+/* Central Arc Reactor + M/A + Signature Assembly */
+.ironman-core {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  transform: scale(calc(1 + var(--portal-p) * 0.28));
+  opacity: calc(1 - var(--portal-p));
+  will-change: transform, opacity;
+}
+
+.ironman-reactor-svg {
+  width: min(500px, 84vw, 66vh);
+  height: auto;
+  overflow: visible;
+}
+
+.hud-ring-outer {
+  transform-origin: 260px 260px;
+  transform: rotate(calc(var(--intro-p) * 145deg));
+}
+
+.hud-ring-mid {
+  transform-origin: 260px 260px;
+  transform: rotate(calc(var(--intro-p) * -210deg));
+}
+
+.hud-ring-inner {
+  transform-origin: 260px 260px;
+  transform: rotate(calc(var(--intro-p) * 90deg)) scale(calc(0.92 + var(--hud-boot) * 0.12));
+}
+
+.hud-charge-arc {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--hud-boot));
+  filter: drop-shadow(0 0 12px rgba(255, 77, 28, 0.85));
+}
+
+/* Center M/A Monogram cleanly dissolves upward as Signature takes full center stage */
+.ironman-logo-cluster {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translateY(calc(var(--sig-p) * -46px)) scale(calc(1 - var(--sig-p) * 0.28));
+  opacity: clamp(0, calc(1 - var(--sig-p) * 3.8), 1);
+  will-change: transform, opacity;
+}
+
+.ironman-logo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4.2rem, 9.5vw, 7.2rem);
+  line-height: 0.85;
+  letter-spacing: 0.04em;
+  color: var(--paper);
+  text-shadow: 0 0 38px rgba(255, 77, 28, 0.36);
+}
+
+.ironman-logo span {
+  color: var(--signal);
+}
+
+.ironman-charge-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(13, 14, 16, 0.86);
+  border: 1px solid rgba(255, 77, 28, 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+.ironman-charge-label {
+  color: var(--paper-muted);
+}
+
+.ironman-charge-pct {
+  color: var(--signal-bright);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Center Handwritten Signature Authentication Reveal */
+.ironman-signature-stage {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: clamp(0, calc(var(--sig-p) * 4.5), 1);
+  transform: translateY(calc(24px - var(--sig-p) * 14px));
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ironman-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 77, 28, 0.16);
+  border: 1px solid rgba(255, 77, 28, 0.52);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--signal-bright);
+}
+
+.ironman-signature-svg {
+  width: clamp(210px, 34vw, 310px);
+}
+
+.ironman-owner-name {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  color: rgba(244, 242, 236, 0.78);
+}
+
+.ironman-coord,
+.ironman-spec {
+  color: var(--paper-muted);
+}
+
+.ironman-scroll-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--paper);
+  font-weight: 700;
+  opacity: calc(1 - clamp(0, var(--intro-p) * 5, 1));
+}
+
+.ironman-chevrons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.ironman-chevrons i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--signal);
+  border-bottom: 2px solid var(--signal);
+  transform: rotate(45deg);
+  animation: hud-chevron 1.5s infinite;
+}
+
+.ironman-chevrons i:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.ironman-chevrons i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes hud-chevron {
+  0% {
+    opacity: 0.15;
+    transform: rotate(45deg) translate(-2px, -2px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.15;
+    transform: rotate(45deg) translate(2px, 2px);
+  }
+}
+
+/* ==========================================================================
+   DISTINCT PER-SECTION REVEAL CHOREOGRAPHY (6 Unique Modes)
+   ========================================================================== */
+
+/* 1. Kinetic Typography Mask Slide (generous negative inset when revealed so italic descenders g/p/y never clip) */
+html[data-motion="ready"] [data-reveal][data-anim="mask"]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: translateY(34px);
+  clip-path: inset(0 -4% 38% -4%);
+}
+
+html[data-motion="ready"] [data-reveal][data-anim="mask"] {
+  clip-path: inset(-14% -6% -32% -6%);
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.85s var(--ease-out-expo),
+    clip-path 0.85s var(--ease-out-expo);
+}
+
+/* 2. Horizontal Telemetry Curtain Wipe (keeps partial clip box so IntersectionObserver always fires) */
+html[data-motion="ready"] [data-reveal][data-anim="wipe"]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: translateX(-24px);
+  clip-path: inset(0 40% 0 0);
+}
+
+html[data-motion="ready"] [data-reveal][data-anim="wipe"] {
+  clip-path: inset(0 0 0 0);
+  transition:
+    opacity 0.65s ease,
+    transform 0.85s var(--ease-out-expo),
+    clip-path 0.9s var(--ease-out-expo);
+}
+
+/* 3. Deep Z-Scale Emerge */
+html[data-motion="ready"] [data-reveal][data-anim="depth"]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: scale(0.91) translateY(38px);
+}
+
+html[data-motion="ready"] [data-reveal][data-anim="depth"] {
+  transition:
+    opacity 0.8s var(--ease-out-expo),
+    transform 0.45s var(--ease-out-expo),
+    border-color 0.3s ease;
+}
+
+/* 4. 3D Perspective Spring Flip-Up */
+html[data-motion="ready"] [data-reveal][data-anim="flip"]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: perspective(900px) rotateX(22deg) translateY(30px) scale(0.96);
+  transform-origin: bottom center;
+}
+
+html[data-motion="ready"] [data-reveal][data-anim="flip"] {
+  transition:
+    opacity 0.72s var(--ease-out-expo),
+    transform 0.45s var(--ease-out-expo),
+    background 0.35s var(--ease-out-expo),
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* 5. Collector Deck Fan-In */
+html[data-motion="ready"] [data-reveal][data-anim="fan"]:not([data-revealed="true"]) {
+  opacity: 0;
+  transform: translateY(38px) rotate(-3.2deg) scale(0.93);
+}
+
+html[data-motion="ready"] [data-reveal][data-anim="fan"] {
+  transition:
+    opacity 0.72s var(--ease-out-expo),
+    transform 0.42s var(--ease-out-expo),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+/* 6. Leica Camera Shutter Aperture Reveal + Lens Zoom-Out */
+html[data-motion="ready"] [data-reveal][data-anim="shutter"]:not([data-revealed="true"]) {
+  opacity: 0.15;
+  transform: translateY(20px);
+  clip-path: inset(14% 0% 14% 0% round 24px);
+}
+
+html[data-motion="ready"] [data-reveal][data-anim="shutter"] {
+  clip-path: inset(0% 0% 0% 0% round 26px);
+  transition:
+    opacity 0.75s ease,
+    transform 0.45s var(--ease-out-expo),
+    clip-path 0.95s var(--ease-out-expo);
+}
+
+html[data-motion="ready"] [data-reveal][data-anim="shutter"]:not([data-revealed="true"]) img {
+  transform: scale(1.16);
+}
+
+/* ==========================================================================
+   HERO UPGRADES — FULL-BLEED SHIRAKAWA-GO + 3D TILT + POSE HUD
+   ========================================================================== */
+
+.hero-sig-svg {
+  width: 150px;
+}
+
+.vision-stage {
+  background: var(--carbon);
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 0.35s var(--ease-out-expo),
+    box-shadow 0.35s ease;
+}
+
+.vision-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 56%;
+  transition: transform 0.85s var(--ease-out-expo);
+}
+
+.vision-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 14, 16, 0.26) 0%,
+    transparent 28%,
+    transparent 62%,
+    rgba(13, 14, 16, 0.64) 100%
+  );
+  pointer-events: none;
+}
+
+.vision-photo-ai {
+  filter: grayscale(100%) contrast(1.45) brightness(0.88);
+  mix-blend-mode: screen;
+  opacity: 0.72;
+}
+
+.vision-hud-top {
+  left: 18px;
+  right: 18px;
+  top: 18px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vision-loc-chip {
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(13, 14, 16, 0.78);
+  color: var(--paper);
+  border: 1px solid rgba(242, 240, 234, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  backdrop-filter: blur(8px);
+}
+
+/* ==========================================================================
+   VELOCITY-REACTIVE MARQUEE
+   ========================================================================== */
+
+.marquee-velocity-wrap {
+  transform: skewX(var(--marquee-skew, 0deg)) translate3d(var(--marquee-shift, 0px), 0, 0);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   BATIKAI — LIVE NEURAL SCANNER LASER + CONFIDENCE BARS + PIPELINE PULSE
+   ========================================================================== */
+
+.batik-telemetry-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(242, 240, 234, 0.035);
+  border: 1px solid var(--border-dark);
+}
+
+.batik-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.batik-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--paper-muted);
+}
+
+.batik-bar-head strong {
+  color: var(--signal-bright);
+}
+
+.batik-bar-track {
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: rgba(242, 240, 234, 0.1);
+  overflow: hidden;
+}
+
+.batik-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--signal-deep), var(--signal-bright));
+  box-shadow: 0 0 12px rgba(255, 77, 28, 0.55);
+  transition: width 0.75s var(--ease-out-expo);
+}
+
+.batik-laser-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 77, 28, 0.9), transparent);
+  box-shadow: 0 0 18px 2px rgba(255, 77, 28, 0.5);
+  pointer-events: none;
+  animation: batik-scan 4.8s ease-in-out infinite;
+}
+
+@keyframes batik-scan {
+  0%,
+  100% {
+    top: 4%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  50% {
+    top: 94%;
+    opacity: 0.85;
+  }
+  62% {
+    opacity: 0;
+  }
+}
+
+.pipeline-rail {
+  position: relative;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: rgba(242, 240, 234, 0.1);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.pipeline-pulse {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, transparent, var(--signal), var(--signal-bright), transparent);
+  animation: pipeline-travel 3.4s ease-in-out infinite;
+}
+
+@keyframes pipeline-travel {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(460%);
+  }
+}
+
+/* ==========================================================================
+   SELECTED SYSTEMS — 3D SPECULAR TILT + REAL 3D SPLIT-FLAP FLIGHT TURNOVER
+   ========================================================================== */
+
+.tilt-card {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.35s var(--ease-out-expo),
+    border-color 0.3s ease;
+}
+
+.tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 77, 28, 0.14),
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.tilt-card:hover::after {
+  opacity: 1;
+}
+
+.flap-flip {
+  display: inline-block;
+  transform-origin: center top;
+  animation: split-flap-turn 0.55s var(--ease-out-expo);
+}
+
+@keyframes split-flap-turn {
+  0% {
+    transform: perspective(400px) rotateX(-85deg);
+    opacity: 0.25;
+  }
+  60% {
+    transform: perspective(400px) rotateX(10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(400px) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.flight-pkt-chip {
+  color: var(--signal-bright);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   MANIFESTO — SCROLL WORD ILLUMINATOR + SCROLL-DRAWN VERTICAL SPINE
+   ========================================================================== */
+
+.scrub-word {
+  transition: opacity 0.16s linear;
+}
+
+.timeline-list {
+  position: relative;
+  padding-left: 28px;
+}
+
+.timeline-spine {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 6px;
+  width: 2px;
+  background: var(--border-light);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.timeline-spine-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--signal), var(--signal-bright));
+  transform-origin: top center;
+  transform: scaleY(var(--spine-p, 1));
+}
+
+.timeline-period {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.timeline-beacon {
+  position: absolute;
+  left: -27px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--signal);
+  border: 2px solid var(--bone);
+  box-shadow: 0 0 0 4px rgba(255, 77, 28, 0.2);
+}
+
+/* ==========================================================================
+   THE ARCHIVE — HOLOGRAPHIC 3D FOIL COLLECTOR CARDS
+   ========================================================================== */
+
+.holo-card {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+}
+
+.holo-card:hover {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+}
+
+.holo-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    var(--holo-angle, 120deg),
+    transparent 24%,
+    rgba(255, 77, 28, 0.14) 44%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 165, 80, 0.1) 56%,
+    transparent 76%
+  );
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.holo-card:hover::after {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   OFF THE GRID — LEICA VIEWFINDER HUD OVERLAY
+   ========================================================================== */
+
+.viewfinder-hud {
+  position: absolute;
+  inset: 14px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.journal-card:hover .viewfinder-hud {
+  opacity: 1;
+}
+
+.viewfinder-hud i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(244, 242, 236, 0.75);
+  border-style: solid;
+  border-width: 0;
+}
+
+.viewfinder-hud i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+.viewfinder-hud i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+.viewfinder-hud i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+.viewfinder-hud i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.viewfinder-hud span {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(13, 14, 16, 0.82);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================================================
+   MEGA FOOTER — MAGNETIC TILES & GRAND SIGNATURE SIGN-OFF
+   ========================================================================== */
+
+.footer-hero-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-bottom: clamp(32px, 5vh, 52px);
+}
+
+.footer-hero-row .footer-headline {
+  margin-bottom: 0;
+}
+
+.footer-signoff {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.footer-sig-svg {
+  width: clamp(170px, 20vw, 230px);
+}
+
+.footer-sig-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--paper-muted);
+}
+
+.magnetic-tile {
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+}
+
+.magnetic-tile:hover {
+  transform: translate3d(var(--mx, 0px), calc(var(--my, 0px) - 4px), 0);
+}
+
+/* ==========================================================================
+   RESPONSIVE & REDUCED MOTION
+   ========================================================================== */
+
+@media (max-width: 560px) {
+  .vision-hud-top {
+    left: 12px;
+    right: 12px;
+    top: 12px;
+    gap: 6px;
+  }
+  .vision-loc-chip,
+  .vision-toggle-btn {
+    white-space: nowrap;
+    font-size: 0.56rem;
+    padding: 5px 9px;
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (max-width: 860px) {
+  html[data-intro="pinned"] .ironman-intro {
+    height: 195vh;
+  }
+  .ironman-coord,
+  .ironman-spec {
+    display: none;
+  }
+  .ironman-hud-bottom {
+    justify-content: center;
+  }
+  .footer-signoff {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .batik-laser-beam,
+  .pipeline-pulse,
+  .ironman-chevrons i,
+  .flap-flip {
+    animation: none;
+  }
+  html[data-intro="pinned"] .ironman-intro {
+    height: auto;
+  }
+  html[data-intro="pinned"] .ironman-stage {
+    position: relative;
+    height: auto;
+  }
+}
